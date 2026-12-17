@@ -304,5 +304,34 @@ class DailyDependencyTests(unittest.TestCase):
             collect(tasks, self.root / "results", self.root / "report.json")
 
 
+class CorrespondenceRegressionTests(unittest.TestCase):
+    def test_required_wording_and_amount(self):
+        rules = {"required_text": ["USD 750", "subject to inspection"]}
+        self.assertTrue(lint("USD 750, subject to inspection.", "email", rules)["ok"])
+        for text in ("USD 7500", "USD 750.25", "USD 750,000", "XUSD 750", "USD 750A"):
+            result = lint(text, "email", rules)
+            self.assertEqual(result["fails"], 2)
+            self.assertNotIn("USD", str(result))
+            self.assertNotIn("inspection", str(result))
+
+    def test_numeric_suffix_does_not_match_a_larger_amount(self):
+        for text in ("1,750", "0.750", "1750"):
+            result = lint(text, "letter", {"required_text": ["750"]})
+            self.assertEqual(result["findings"][0]["rule"], "required-text")
+
+    def test_invalid_required_wording(self):
+        for value in ("single", [False], [" "], ["x" * 257], ["x"] * 65):
+            with self.assertRaises(ValueError):
+                lint("Any text", "email", {"required_text": value})
+
+    def test_prior_advice_is_in_both_host_review_tasks(self):
+        from lawyeredos.review_orchestrator import _canonical_tasks
+        for host in ("claude", "codex"):
+            manifest = {"review_lenses": ["fact-and-source-check"], "deliverable": {}, "sources": []}
+            tasks = _canonical_tasks(manifest, "", host)
+            self.assertIn("prior advice", tasks[0]["instruction"])
+            self.assertTrue(tasks[0]["read_only"])
+
+
 if __name__ == "__main__":
     unittest.main()

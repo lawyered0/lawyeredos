@@ -23,6 +23,8 @@ def _parse_field(value: Any, *, allow_empty: bool) -> tuple[list[str], list[str]
         values = value
     else:
         return [], ["header must be a string or a list of strings"]
+    if any(any(char in item for char in ("\r", "\n", "\x00")) for item in values):
+        return [], ["normalized header contains unexpected control characters"]
     raw = ", ".join(values).strip()
     if not raw:
         return ([], []) if allow_empty else ([], ["header is empty"])
@@ -54,11 +56,15 @@ def _normalize_audience(
         return normalized, {"audience": ["audience must be an object"]}, unknown
     if retrieved and value.get("headers_complete") is False:
         unknown.append("headers_complete is false")
+    if retrieved and "headers_complete" in value and not isinstance(value["headers_complete"], bool):
+        unknown.append("headers_complete is invalid")
     for field in FIELDS:
         if field not in value:
             unknown.append(f"{field} header is absent")
             continue
         addresses, problems = _parse_field(value[field], allow_empty=field == "cc")
+        if field == "from" and len(addresses) > 1:
+            problems.append("multiple distinct senders require manual attribution")
         normalized[field] = addresses
         if problems:
             ambiguous[field] = problems

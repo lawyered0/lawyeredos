@@ -22,15 +22,21 @@ _MATTER_ID = re.compile(
     r"(?<![\w])(?:\d{2,}(?:[-/]\d{1,})+|[A-Za-z][A-Za-z0-9]{1,31}[-/]\d[A-Za-z0-9-]*)(?![\w])"
 )
 _CATEGORIES = {
-    "decisions": ("decision", "decisions", "rationale", "instructions received"),
+    "financial_stakes": ("financial stakes", "exposure", "amount in dispute", "amounts in dispute",
+                         "amount claimed", "amounts claimed", "damages", "quantum", "money at stake"),
+    "evidence_gaps": ("missing evidence", "evidence gaps", "missing documents", "outstanding records",
+                      "unverified facts", "open questions"),
+    "scope": ("scope", "retainer", "mandate", "authority to act", "limits of authority"),
+    "decisions": ("prior advice", "advice given", "decision", "decisions", "rationale", "instructions received"),
     "communications": ("communication", "communications", "correspondence", "email", "mail"),
-    "obligations": ("obligation", "obligations", "commitment", "commitments", "undertaking", "undertakings"),
+    "obligations": ("obligation", "obligations", "commitment", "commitments", "undertaking", "undertakings", "promises", "promised follow up"),
     "dates": ("date", "dates", "deadline", "deadlines", "timeline", "chronology"),
     "next_action": ("next action", "next actions", "next step", "next steps"),
     "status": ("status", "current position", "position", "overview", "summary"),
 }
 _PRIORITY = {"status": 0, "next_action": 1, "dates": 2, "obligations": 3,
-             "decisions": 4, "communications": 5, "other": 6}
+             "financial_stakes": 4, "evidence_gaps": 5, "scope": 6,
+             "decisions": 7, "communications": 8, "other": 9}
 
 
 class BriefError(ValueError):

@@ -16,7 +16,11 @@ from .review_bundle import (
 
 LENSES = {
     "opposing-reader": "Identify arguments, ambiguities, and concessions an adverse reader could exploit.",
-    "fact-and-source-check": "Check material factual propositions against the supplied sources and identify unsupported claims.",
+    "fact-and-source-check": (
+        "Check material factual propositions against the supplied sources and identify unsupported claims. "
+        "Compare the draft with supplied prior advice and commitments. Flag unexplained shifts in advice, "
+        "missing conditions and changed figures. Identify missing evidence when the comparison is incomplete."
+    ),
     "privilege-admissions-and-authority": "Identify privilege, admission, confidentiality, settlement, and authority risks.",
     "pre-mortem-and-operational-risk": "Assume the communication fails and identify concrete legal or operational failure modes.",
 }

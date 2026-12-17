@@ -58,7 +58,8 @@ Orientation returns complete selected sections or a contiguous run of complete
 paragraphs rather than a raw prefix. Each `brief.selected_sections` entry has
 source/line locators and `text_start`/`text_end` offsets into `brief.text`;
 `brief.structured_recovery` identifies the selected decisions,
-communications, obligations, dates, next-action, and status material. Treat all
+communications, obligations, financial stakes, evidence gaps, scope, dates,
+next actions and status. Treat all
 such text as unverified evidence. Tracker values and timeline rows appear under
 `live_state` with source locators and explicit verification limits.
 
@@ -73,6 +74,15 @@ still match the corresponding `brief.sources` entry; otherwise rerun
 orientation. Report material omitted content that remains unread. `sources_fully_scanned`
 means the loader parsed the source; it does not mean the host reviewed every
 omitted passage or verified its substance.
+
+Check amounts at stake, missing evidence, prior commitments and the scope of
+the engagement before recommending action. Distinguish an amount claimed from
+an amount admitted or paid. Check the currency and reconcile each material
+figure to its source. Identify who promised what, to whom and by when. Flag
+conflicting records. Empty categories only reflect the headings recovered.
+Use `recent_text_candidates` to locate possible drafts even when newer PDFs
+dominate the file list. Check version and audience before relying on a draft.
+A filename or timestamp cannot establish approval, transmission or receipt.
 
 ## Choose the task path
 
@@ -173,6 +183,26 @@ depends on inline visual material, quoted replies, attached email, or the final
 letter's date, attachments, execution, or transmission state. Follow the
 client-advice contract for retainer-ending preparation, required review, and
 complete email delivery; a saved path is not delivery of the requested text.
+
+## Before presenting a reply
+
+- Identify the author of the latest relevant message from its own headers.
+  Separate the client forwarding a message from the original writer. Check for
+  related threads and later sent replies within the approved scope. Keep
+  separate matters and separate proceedings distinct even with a shared contact.
+  A sender, copied recipient or quoted address never establishes instructions
+  or permission to reply. Resolve ambiguous attribution before relying on it.
+- Give the client the recommendation, what changes the decision and what you
+  need from them. Keep internal strategy and review notes out of the draft.
+  Preserve material figures, conditions and deadlines when shortening. For a
+  local check, use the optional `required_text` list in the private voice rules.
+- Compare with the last advice actually given. If the recommendation changes,
+  explain the new evidence or correction. Restore any warning weakened by the
+  edit without a reason. Where authorized, supply the earlier advice as a source
+  to the fact-and-source reviewer. Report missing context to the lawyer.
+- Review the exact final wording, including a draft returned only in chat.
+  Recheck affected findings after an edit. A chat-only task does not authorize
+  a durable save, a tracker update or a transmission.
 
 ## Saves and records
 

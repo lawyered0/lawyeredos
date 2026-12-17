@@ -20,6 +20,22 @@ def lint(text: str, register: str, rules: dict[str, Any] | None = None) -> dict[
     if rules:
         settings.update(rules)
     findings: list[dict[str, Any]] = []
+    required = settings.get("required_text", [])
+    if (not isinstance(required, list) or len(required) > 64
+            or any(not isinstance(term, str) or not term.strip() or len(term) > 256
+                   for term in required)):
+        raise ValueError("required_text must be a list of up to 64 nonblank strings of up to 256 characters")
+    for number, term in enumerate(required, 1):
+        # Do not accept part of a word, a larger number or a decimal as a match.
+        prefix = r"(?<!\w)" if term[0].isalnum() else ""
+        suffix = r"(?!\w)" if term[-1].isalnum() else ""
+        if term[0].isdigit():
+            prefix += r"(?<!\d[.,])"
+        if term[-1].isdigit():
+            suffix += r"(?![.,]\d)"
+        if not re.search(prefix + re.escape(term) + suffix, text):
+            findings.append({"severity": "FAIL", "line": 0, "rule": "required-text",
+                             "message": f"required item {number} missing or changed"})
     lines = text.splitlines()
     for index, line in enumerate(lines, 1):
         if "—" in line:
@@ -53,6 +69,8 @@ def load_rules(path: Path | None, register: str) -> dict[str, Any] | None:
     if path is None:
         return None
     value = json.loads(path.read_text(encoding="utf-8"))
+    if not isinstance(value, dict):
+        raise ValueError("voice rules must be a JSON object")
     selected = value.get(register, value)
     if not isinstance(selected, dict):
         raise ValueError("voice rules must be a JSON object")

@@ -7,12 +7,10 @@ Codex local projects. Both hosts use the same Python, SQLite, document,
 redline, and guarded-workflow core. Host-specific setup and discovery files
 stay separate under `.claude/` and `.agents/`.
 
-Released [0.2.4 beta.1](https://github.com/lawyered0/lawyeredos/releases/tag/v0.2.4-beta.1)
-adds connection-local in-memory temporary sorting for read-only tracker queries,
-an exact-manifest recursive release gate, and selected reviewed DOCX metadata
-fixes. Existing stale-write rejection and interrupted-save recovery remain.
-See the [release record](docs/RELEASE-0.2.4.md),
-[release gate](docs/PUBLIC-RELEASE-GATE.md), and
+[0.2.5 beta.1](docs/RELEASE-0.2.5.md) highlights financial stakes, missing
+evidence and the scope of a matter. It also flags ambiguous senders and can
+check that an edited reply still includes specific figures or conditions.
+See the [release gate](docs/PUBLIC-RELEASE-GATE.md) and
 [workflow catalog](docs/WORKFLOW-CATALOG.md) for scope and evidence.
 Local and CI checks do not establish legal correctness, live Gmail support,
 new substantive model behavior, or parity with a private practice setup.
@@ -24,22 +22,20 @@ decided contract redlines, calendar planning, and independent draft review.
 
 ![Fictional LawyeredOS matter flow](docs/images/website-matter-flow.png)
 
-## Download a reviewed beta
+## Downloads for 0.2.5 beta.1
 
-Both host filenames contain the same checked build. The generated external
-manifest records the complete member inventory and publication source commit.
+Both hosts use the same package. The [release page](https://github.com/lawyered0/lawyeredos/releases/tag/v0.2.5-beta.1)
+will list the downloads once published. Compare the ZIP with `SHA256SUMS` and
+the member hashes in `release-manifest.json` before installation.
 
 <!-- candidate-downloads:start -->
-| Host | Download | SHA-256 |
-|---|---|---|
-| Claude Desktop Code Local | [0.2.4 beta.1](https://github.com/lawyered0/lawyeredos/releases/download/v0.2.4-beta.1/lawyeredos-0.2.4-macos-beta.1.zip) | `3c76e74fa3903bdb4bbee3c1dbcb8efa5f5d1e5d1d08b6b7ec0422e886939795` |
-| Codex local project | [0.2.4 beta.1](https://github.com/lawyered0/lawyeredos/releases/download/v0.2.4-beta.1/lawyeredos-0.2.4-macos-codex-beta.1.zip) | `3c76e74fa3903bdb4bbee3c1dbcb8efa5f5d1e5d1d08b6b7ec0422e886939795` |
+| Host | Download |
+|---|---|
+| Claude Desktop Code Local | [0.2.5 beta.1](https://github.com/lawyered0/lawyeredos/releases/download/v0.2.5-beta.1/lawyeredos-0.2.5-macos-beta.1.zip) |
+| Codex local project | [0.2.5 beta.1](https://github.com/lawyered0/lawyeredos/releases/download/v0.2.5-beta.1/lawyeredos-0.2.5-macos-codex-beta.1.zip) |
 <!-- candidate-downloads:end -->
 
-The [external manifest](https://github.com/lawyered0/lawyeredos/releases/download/v0.2.4-beta.1/release-manifest.json) records the exact SHA-256 and member hashes. Keeping the
-archive checksum outside its own README avoids a circular build. Earlier
-versioned ZIPs on the [download site](https://www.lawyered.lawyer/lawyeredos)
-remain immutable. Source changes do not replace a published archive.
+The [previous 0.2.4 release](docs/RELEASE-0.2.4.md) remains available.
 
 For continuity, earlier reviewed archives remain available with their original
 SHA-256 checksums: Claude beta.2

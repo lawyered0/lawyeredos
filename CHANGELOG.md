@@ -1,6 +1,14 @@
 # Changelog
 
-## 0.2.4 beta.1 — local candidate
+## 0.2.5 beta.1
+
+- Surface financial stakes, gaps in evidence, scope and prior advice during
+  matter pickup. List recent text candidates separately and reject blank lookups.
+- Flag ambiguous senders and invalid normalized header evidence.
+- Check required wording locally and compare drafts with prior advice during
+  fact and source review. See [examples](docs/RELEASE-0.2.5.md).
+
+## 0.2.4 beta.1 — 2026-11-20
 
 - Keep temporary sorting in memory on read-only tracker connections; escape
   database URI paths without changing persistent database settings.

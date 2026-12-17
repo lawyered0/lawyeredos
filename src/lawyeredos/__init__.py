@@ -1,3 +1,3 @@
 """Local support toolkit for the LawyeredOS plugin."""
 
-__version__ = "0.2.4"
+__version__ = "0.2.5"

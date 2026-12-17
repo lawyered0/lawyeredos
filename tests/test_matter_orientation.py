@@ -294,5 +294,47 @@ external_ai = false
         })
 
 
+class PickupRegressionTests(unittest.TestCase):
+    def test_priorities_and_omissions(self):
+        from lawyeredos.matter_brief import load_matter_brief
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / "brief.md"
+            path.write_text(
+                "# 2030-001 — Northstar Bakery Ltd.\n"
+                "## Mail\n" + "x" * 100 + "\n"
+                "## Amount in dispute\nUSD 750\n## Missing documents\nReceipt\n"
+                "## Scope\nReview only\n## Prior advice\nWait\n## Commitments\nReport back\n",
+                encoding="utf-8")
+            result = load_matter_brief(path, file_number="2030-001", client="Northstar Bakery Ltd.", budget=60)
+            self.assertEqual([s["category"] for s in result["selected_sections"]],
+                             ["obligations", "financial_stakes", "evidence_gaps", "scope", "decisions"])
+            self.assertEqual(result["coverage"]["omitted_count"], 1)
+            self.assertLessEqual(len(result["text"]), 60)
+            expected = ["Report back", "USD 750", "Receipt", "Review only", "Wait"]
+            for item, passage in zip(result["selected_sections"], expected, strict=True):
+                self.assertTrue(item["unverified"])
+                self.assertEqual(result["text"][item["text_start"]:item["text_end"]], passage)
+
+    def test_text_index_is_bounded_and_independent(self):
+        import os
+        from lawyeredos.matter_context import _recent_indexes
+        with tempfile.TemporaryDirectory() as temp:
+            folder = Path(temp)
+            for index, name in enumerate(["first.txt", "reply.MD", ".hidden.md", "_matter-comms.md", "new.pdf"]):
+                path = folder / name
+                path.write_text("Fictional text", encoding="utf-8")
+                os.utime(path, (1000 + index, 1000 + index))
+            (folder / "link.txt").symlink_to(folder / "first.txt")
+            recent, text = _recent_indexes(folder, 1)
+            self.assertEqual([item["path"] for item in recent], ["new.pdf"])
+            self.assertEqual([item["path"] for item in text], ["reply.MD"])
+            self.assertEqual(_recent_indexes(folder, 0), ([], []))
+            self.assertNotIn("Fictional text", str(text))
+
+    def test_blank_lookup_does_not_match_every_matter(self):
+        from lawyeredos.matter_context import resolve_identifier
+        self.assertEqual(resolve_identifier(Path("unused"), "  "), [])
+
+
 if __name__ == "__main__":
     unittest.main()

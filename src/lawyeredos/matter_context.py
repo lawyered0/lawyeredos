@@ -13,7 +13,10 @@ from .matter_brief import BriefError, load_matter_brief
 from .tracker_cli import connect, row_dict, verify
 
 
-def safe_recent_files(folder: Path, limit: int) -> list[dict[str, Any]]:
+def _recent_indexes(folder: Path, limit: int) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+    """List text candidates independently so a run of PDFs cannot bury a draft."""
+    if limit <= 0:
+        return [], []
     records: list[dict[str, Any]] = []
     for path in folder.rglob("*"):
         if not path.is_file() or path.is_symlink():
@@ -27,15 +30,27 @@ def safe_recent_files(folder: Path, limit: int) -> list[dict[str, Any]]:
             "size": stat.st_size,
             "modified": datetime.fromtimestamp(stat.st_mtime).isoformat(timespec="seconds"),
         })
+    records.sort(key=lambda item: item["path"])
     records.sort(key=lambda item: item["modified"], reverse=True)
-    return records[:limit]
+    internal = {"_matter-brief.md", "matter-brief.md", "_matter-comms.md", "_matter-decisions.md"}
+    text = [item for item in records
+            if Path(item["path"]).suffix.casefold() in {".txt", ".md", ".markdown"}
+            and Path(item["path"]).name.casefold() not in internal
+            and not any(part.startswith(".") for part in Path(item["path"]).parts)]
+    return records[:limit], text[:limit]
+
+
+def safe_recent_files(folder: Path, limit: int) -> list[dict[str, Any]]:
+    return _recent_indexes(folder, limit)[0]
 
 
 def resolve_identifier(database: Path, identifier: str) -> list[dict[str, Any]]:
-    query = identifier.casefold()
+    if not identifier.strip():
+        return []
+    query = identifier.strip().casefold()
     with connect(database) as connection:
         exact = connection.execute(
-            "SELECT * FROM matters WHERE file_number=?", (identifier,)
+            "SELECT * FROM matters WHERE file_number=?", (identifier.strip(),)
         ).fetchall()
         if exact:
             return [row_dict(row) for row in exact]
@@ -118,6 +133,7 @@ def orient(config_path: Path, identifier: str, recent_limit: int) -> dict[str, A
                 "matter": matter,
                 "folder": str(folder),
             }
+    recent, text_candidates = _recent_indexes(folder, recent_limit)
     live_state = {
         "snapshot": {"tracker_revision": tracker_revision, "internally_consistent": True,
                      "currentness_unverified": True,
@@ -152,7 +168,8 @@ def orient(config_path: Path, identifier: str, recent_limit: int) -> dict[str, A
             "brief_header_verified": bool(brief.get("identity", {}).get("verified")) if brief.get("present") else False,
         },
         "live_state": live_state,
-        "recent_files": safe_recent_files(folder, recent_limit),
+        "recent_files": recent,
+        "recent_text_candidates": text_candidates,
         "integrations": {
             "mail": config.mail_adapter,
             "mail_context": {"adapter": config.mail_adapter, "state": "not_checked",

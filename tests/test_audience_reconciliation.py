@@ -175,5 +175,23 @@ class AudienceReconciliationTests(unittest.TestCase):
         self.assertIn("does not match", result["error"])
 
 
+class AttributionRegressionTests(unittest.TestCase):
+    headers = {"from": "client@example.test", "to": "counsel@example.test", "cc": ""}
+
+    def test_matching_ambiguous_senders_are_still_ambiguous(self):
+        message = {**self.headers, "from": ["client@example.test", "other@example.test"]}
+        self.assertEqual(reconcile(message, message)["state"], "ambiguous")
+
+    def test_control_character_in_normalized_header(self):
+        for char in ("\r", "\n", "\x00"):
+            message = {**self.headers, "cc": char + "other@example.test"}
+            self.assertEqual(reconcile(message, message)["state"], "ambiguous")
+
+    def test_malformed_completeness_is_unknown(self):
+        for value in ("false", None, 1):
+            message = {**self.headers, "headers_complete": value}
+            self.assertEqual(reconcile(message, self.headers)["state"], "unknown")
+
+
 if __name__ == "__main__":
     unittest.main()
