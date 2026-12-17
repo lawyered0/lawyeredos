@@ -1,13 +1,13 @@
 # Installation
 
-For released 0.2.3 beta.1, setup still accepts only the existing
-six modules. After opening the installed workspace, use the matter entrypoint
-and [workflow catalog](WORKFLOW-CATALOG.md) to read one requested manual module.
-Do not add new setup flags, TOML module keys or global skills to discover it.
-An instruction module does not enable an unselected renderer, reviewer, adapter
-or broad mailbox route. Exact archive and installed-reference checks are
-reported separately; substantive instruction behavior and broader host/account
-coverage remain unverified. See the [release record](RELEASE-0.2.3.md) for completed checks.
+Download [0.2.5 beta.1](https://github.com/lawyered0/lawyeredos/releases/tag/v0.2.5-beta.1)
+for your host and [verify the ZIP](../README.md#downloads-for-025-beta1).
+This macOS release was tested with Python 3.12.
+
+Setup offers six modules. After installation, use the matter skill and the
+[workflow catalog](WORKFLOW-CATALOG.md) to open manual workflows. They use
+the tools and permissions you selected during setup. No additional setup
+flags, module keys or global skills are needed.
 
 ## Before you start
 

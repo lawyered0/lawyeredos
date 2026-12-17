@@ -1,5 +1,22 @@
 # LawyeredOS 0.2.5 beta.1
 
+[Published December 17, 2026](https://github.com/lawyered0/lawyeredos/releases/tag/v0.2.5-beta.1)
+from [e98a4ff](https://github.com/lawyered0/lawyeredos/commit/e98a4ff43f70e4ad8b1900eace934d630582d09f)
+after [PR #22](https://github.com/lawyered0/lawyeredos/pull/22).
+
+Both ZIPs contain 182 files and are 1,579,990 bytes each. The SHA-256 digest
+for either download is
+
+```text
+88c54a6129b0b8188165702be74414a0110bd5e6d03e9b244e1555f168c75077
+```
+
+GitHub's digests for both ZIPs, [SHA256SUMS](https://github.com/lawyered0/lawyeredos/releases/download/v0.2.5-beta.1/SHA256SUMS)
+and the [manifest](https://github.com/lawyered0/lawyeredos/releases/download/v0.2.5-beta.1/release-manifest.json)
+matched the reviewed files. The [macOS checks](https://github.com/lawyered0/lawyeredos/actions/runs/50061619479)
+passed. The extracted package passed 288 project tests and 103 vendored tests.
+The ZIPs retain the documentation prepared before publication.
+
 ## What changes when you open a matter
 
 A brief with headings such as “Amount in dispute”, “Missing documents”,

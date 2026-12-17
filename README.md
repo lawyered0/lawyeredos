@@ -24,16 +24,17 @@ decided contract redlines, calendar planning, and independent draft review.
 
 ## Downloads for 0.2.5 beta.1
 
-Both hosts use the same package. The [release page](https://github.com/lawyered0/lawyeredos/releases/tag/v0.2.5-beta.1)
-will list the downloads once published. Compare the ZIP with `SHA256SUMS` and
-the member hashes in `release-manifest.json` before installation.
+[Published December 17, 2026](https://github.com/lawyered0/lawyeredos/releases/tag/v0.2.5-beta.1) for macOS. Choose the ZIP for your host. Both contain the same files.
 
-<!-- candidate-downloads:start -->
 | Host | Download |
 |---|---|
 | Claude Desktop Code Local | [0.2.5 beta.1](https://github.com/lawyered0/lawyeredos/releases/download/v0.2.5-beta.1/lawyeredos-0.2.5-macos-beta.1.zip) |
 | Codex local project | [0.2.5 beta.1](https://github.com/lawyered0/lawyeredos/releases/download/v0.2.5-beta.1/lawyeredos-0.2.5-macos-codex-beta.1.zip) |
-<!-- candidate-downloads:end -->
+
+Before installing, run `shasum -a 256` on the downloaded ZIP and compare the result with
+[SHA256SUMS](https://github.com/lawyered0/lawyeredos/releases/download/v0.2.5-beta.1/SHA256SUMS).
+The [manifest](https://github.com/lawyered0/lawyeredos/releases/download/v0.2.5-beta.1/release-manifest.json)
+lists the hash of each file inside the ZIP.
 
 The [previous 0.2.4 release](docs/RELEASE-0.2.4.md) remains available.
 

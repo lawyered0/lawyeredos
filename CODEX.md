@@ -1,27 +1,19 @@
 # LawyeredOS for Codex
 
-Released 0.2.3 beta.1 includes manual workflow instructions listed in
-[WORKFLOW-CATALOG.md](docs/WORKFLOW-CATALOG.md). The existing six projectized
-skills remain the only native installed entries. New modules are read at their
-source paths through the current matter entrypoint; their frontmatter is not
-evidence of `.agents/skills` discovery. Resolve manual references from
-`.lawyeredos/current-codex` and use installed Codex instructions for commands.
-No installer/configuration or Python behavior changes accompany these additions.
-Exact archive and installed-reference checks are separate release evidence;
-they do not establish new substantive model behavior or live-connector coverage.
+[Download the Codex package for macOS, 0.2.5 beta.1](https://github.com/lawyered0/lawyeredos/releases/download/v0.2.5-beta.1/lawyeredos-0.2.5-macos-codex-beta.1.zip).
+Verify the ZIP against [SHA256SUMS](https://github.com/lawyered0/lawyeredos/releases/download/v0.2.5-beta.1/SHA256SUMS)
+before extracting it. The [release notes](docs/RELEASE-0.2.5.md) describe
+the new matter summary and correspondence checks.
 
-The Codex beta reuses the LawyeredOS Python, SQLite, document,
-redline, and guarded workflow core. Its Codex integration is separate from the
-Claude integration: Codex discovers selected project skills under
-`.agents/skills`, while the Claude beta continues to use `.claude/`.
+Codex discovers selected project skills under `.agents/skills`. Claude
+uses `.claude/`. Both use the same Python and SQLite core for matter
+records, document work, redlines and draft review.
 
-Reviewed release: [Codex 0.2.3 beta.1](https://github.com/lawyered0/lawyeredos/releases/download/v0.2.3-beta.1/lawyeredos-0.2.3-macos-codex-beta.1.zip),
-SHA-256
-`c5b28fb086f18dc09c2ec89062a578e06469036538d71953cb8134f59312ce35`.
-The source branch may be newer; rebuilding it does not replace that archive.
-See the [0.2.3 release record](docs/RELEASE-0.2.3.md) for exact-head checks and
-fresh installed-reference validation. Historical host results below retain
-their original scope and do not prove new substantive instruction behavior.
+Setup offers six modules. To use a manual workflow, open the installed
+workspace and ask the matter skill to follow the relevant entry in the
+[workflow catalog](docs/WORKFLOW-CATALOG.md). Resolve manual references
+from `.lawyeredos/current-codex`. The catalog does not add native skills
+or enable access to a mailbox.
 
 ## Safe fictional trial
 
