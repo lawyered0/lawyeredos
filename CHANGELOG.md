@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.2.5 beta.1
+## 0.2.5 beta.1 — 2026-12-17
 
 - Surface financial stakes, gaps in evidence, scope and prior advice during
   matter pickup. List recent text candidates separately and reject blank lookups.
